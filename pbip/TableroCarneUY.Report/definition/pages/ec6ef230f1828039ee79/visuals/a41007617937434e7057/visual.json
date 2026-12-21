@@ -23,7 +23,8 @@
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt",
-                      "color": "#252423"
+                      "color": "#14563F",
+                      "fontFamily": "Roboto"
                     }
                   }
                 ]
@@ -34,7 +35,8 @@
                     "value": "2025 fue récord: el sector cárnico exportó casi USD 3.300 millones y la carne bovina USD 2.749 millones, a un precio promedio de USD 5.036 por tonelada peso canal, el más alto de la serie en dólares corrientes.",
                     "textStyle": {
                       "fontSize": "12pt",
-                      "color": "#252423"
+                      "color": "#1E2A26",
+                      "fontFamily": "Roboto"
                     }
                   }
                 ]

@@ -12,19 +12,25 @@ Tablero de 3 páginas sobre cuánto exporta Uruguay en carne, cuánto vale, a qu
 
 El cambio de fondo está en los destinos. Estados Unidos volvió a ser el primer comprador de carne bovina en 2024, algo que no pasaba desde 2012, y en 2025 se llevó el 34% del valor contra el 26% de China. China compró casi las mismas toneladas (192 mil contra 189 mil), pero pagó USD 3.771 por tonelada y Estados Unidos USD 5.001.
 
-## Capturas
+## Vista previa
 
-> Las capturas se agregan en la carpeta `capturas/` cuando el tablero esté guardado como .pbix.
+![Página Resumen](capturas/vista-previa-resumen.png)
 
-<!-- ![Resumen](capturas/1-resumen.png) -->
-<!-- ![Destinos](capturas/2-destinos.png) -->
-<!-- ![Productos](capturas/3-productos.png) -->
+> Vista previa aproximada de la página Resumen, dibujada con los datos reales del tablero. No es una captura de Power BI; las capturas reales se suman al guardar el .pbix.
 
 ## Páginas
 
 1. **Resumen:** exportaciones del sector, toneladas, precio promedio y su variación contra el año anterior.
 2. **Destinos:** participación de cada mercado, precio por destino y cómo cambió el reparto entre años.
 3. **Productos:** detalle 2025 por especie, tipo y presentación (enfriada, congelada, menudencias).
+
+## Diseño
+
+Los tableros comparten una misma identidad visual: franja superior verde con la firma, acentos dorados sobre los indicadores, fondo cálido y tipografía Roboto. Los colores de las series (verde, dorado y violeta) se eligieron para distinguirse también con daltonismo.
+
+- `tema/TemaJPBeritan.json`: tema de Power BI con la paleta, la tipografía y el estilo de tarjetas, tablas y ejes.
+- `scripts/aplicar_marca.py`: aplica el tema, genera el fondo de cada página y ajusta títulos y subtítulos.
+- Para que Power BI Desktop muestre Roboto, la fuente tiene que estar instalada en Windows (es gratuita en Google Fonts). Sin ella, Power BI usa su fuente por defecto.
 
 ## Fuente
 
@@ -96,9 +102,9 @@ RETURN
 | `datos/` | Los 6 CSV limpios que lee el tablero |
 | `pbip/` | Proyecto de Power BI en formato PBIP (modelo TMDL + informe PBIR) |
 | `scripts/clean.py` | Limpia los Excel de INAC y genera los CSV |
-| `scripts/build_pbip.py` | Genera el proyecto `pbip` |
+| `scripts/build_pbip.py` | Genera el proyecto `pbip` (después se corre `aplicar_marca.py`) |
 | `docs/` | Modelo, todas las medidas DAX, valores para comprobar y diseño de cada página |
-| `tema/` | Tema de colores para Power BI |
+| `tema/` | Tema de Power BI (`TemaJPBeritan.json`) |
 | `GUIA-paso-a-paso.md` | Cómo abrirlo y actualizarlo |
 
 ## Cómo abrirlo

@@ -23,7 +23,8 @@
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt",
-                      "color": "#252423"
+                      "color": "#14563F",
+                      "fontFamily": "Roboto"
                     }
                   }
                 ]
@@ -34,7 +35,8 @@
                     "value": "La carne bovina es el 83% de lo que exporta el sector. La enfriada es solo el 12,5% de las toneladas bovinas, pero aporta el 24% del valor: se vende a USD 13.124 por tonelada, más del doble que la congelada (USD 5.926).",
                     "textStyle": {
                       "fontSize": "12pt",
-                      "color": "#252423"
+                      "color": "#1E2A26",
+                      "fontFamily": "Roboto"
                     }
                   }
                 ]
