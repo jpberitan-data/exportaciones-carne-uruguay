@@ -1,0 +1,60 @@
+table ExpMensual
+	lineageTag: 37fb2703-8a42-4d31-8b34-fac8e75087cd
+
+	column 'Fecha'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 1ac05d95-322b-4cae-b99c-3a1cb0ab278b
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Especie'
+		dataType: string
+		lineageTag: 1a4b1b21-c7e3-4333-8a7c-e3502626144f
+		summarizeBy: none
+		sourceColumn: Especie
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TonPesoEmbarque'
+		dataType: double
+		formatString: #,0
+		lineageTag: d1a6e37f-9f77-4a3b-a986-779db21951af
+		summarizeBy: none
+		sourceColumn: TonPesoEmbarque
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TonPesoCanal'
+		dataType: double
+		formatString: #,0
+		lineageTag: af80f726-94b8-4a6a-ab1b-3f99c7d7992a
+		summarizeBy: none
+		sourceColumn: TonPesoCanal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MilesUSD'
+		dataType: double
+		formatString: #,0
+		lineageTag: 78fe3064-c1ce-473d-91a9-0af663363120
+		summarizeBy: none
+		sourceColumn: MilesUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ExpMensual = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "exp_carne_mensual.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"Fecha", type date}, {"Especie", type text}, {"TonPesoEmbarque", type number}, {"TonPesoCanal", type number}, {"MilesUSD", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

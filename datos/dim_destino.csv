@@ -1,0 +1,119 @@
+CodDestino,DestinoINAC,Destino,Mercado,GrupoDestino,OrdenGrupo
+D001,ALBANIA,Albania,Resto de Europa,Resto del mundo,5
+D002,ALEMANIA,Alemania,Unión Europea,Unión Europea,3
+D003,ANGOLA,Angola,África,Resto del mundo,5
+D004,ANTIGUA Y BARBUDA,Antigua y Barbuda,Resto de América,Resto del mundo,5
+D005,ARABIA SAUDITA,Arabia Saudita,Asia,Resto del mundo,5
+D006,ARGELIA,Argelia,África,Resto del mundo,5
+D007,ARGENTINA,Argentina,Mercosur y Chile,Resto del mundo,5
+D008,AUSTRALIA,Australia,Oceanía,Resto del mundo,5
+D009,AUSTRIA,Austria,Unión Europea,Unión Europea,3
+D010,BAHAMAS,Bahamas,Resto de América,Resto del mundo,5
+D011,BAHRÉIN,Bahréin,Asia,Resto del mundo,5
+D012,BARBADOS,Barbados,Resto de América,Resto del mundo,5
+D013,BELICE,Belice,Resto de América,Resto del mundo,5
+D014,BERMUDAS,Bermudas,Resto de América,Resto del mundo,5
+D015,BÉLGICA,Bélgica,Unión Europea,Unión Europea,3
+D016,BIELORRUSIA,Bielorrusia,Resto de Europa,Resto del mundo,5
+D017,BOLIVIA,Bolivia,Resto de América,Resto del mundo,5
+D018,BOSNIA Y HERZEGOVINA,Bosnia y Herzegovina,Resto de Europa,Resto del mundo,5
+D019,BRASIL,Brasil,Mercosur y Chile,Resto del mundo,5
+D020,BULGARIA,Bulgaria,Unión Europea,Unión Europea,3
+D021,CABO VERDE,Cabo Verde,África,Resto del mundo,5
+D022,CAMBOYA,Camboya,Asia,Resto del mundo,5
+D023,CANADÁ,Canadá,Norteamérica (USMCA),Resto del mundo,5
+D024,CHILE,Chile,Mercosur y Chile,Resto del mundo,5
+D025,CHIPRE,Chipre,Unión Europea,Unión Europea,3
+D026,COLOMBIA,Colombia,Resto de América,Resto del mundo,5
+D027,COMORAS,Comoras,África,Resto del mundo,5
+D028,COREA DEL SUR,Corea del Sur,Asia,Resto del mundo,5
+D029,COSTA DE MARFIL,Costa de Marfil,África,Resto del mundo,5
+D030,COSTA RICA,Costa Rica,Resto de América,Resto del mundo,5
+D031,CROACIA,Croacia,Resto de Europa,Resto del mundo,5
+D032,CUBA,Cuba,Resto de América,Resto del mundo,5
+D033,DINAMARCA,Dinamarca,Unión Europea,Unión Europea,3
+D034,ECUADOR,Ecuador,Resto de América,Resto del mundo,5
+D035,EGIPTO,Egipto,África,Resto del mundo,5
+D036,EL SALVADOR,El Salvador,Resto de América,Resto del mundo,5
+D037,EMIRATOS ÁRABES UNIDOS,Emiratos Árabes Unidos,Asia,Resto del mundo,5
+D038,ESPAÑA,España,Unión Europea,Unión Europea,3
+D039,ESTADOS UNIDOS,Estados Unidos,Norteamérica (USMCA),Estados Unidos,2
+D040,ESTONIA,Estonia,Unión Europea,Unión Europea,3
+D041,FEDERACION RUSA,Rusia,Resto de Europa,Resto del mundo,5
+D042,FILIPINAS,Filipinas,Asia,Resto del mundo,5
+D043,FINLANDIA,Finlandia,Unión Europea,Unión Europea,3
+D044,FRANCIA,Francia,Unión Europea,Unión Europea,3
+D045,GABÓN,Gabón,África,Resto del mundo,5
+D046,GAMBIA,Gambia,África,Resto del mundo,5
+D047,GEORGIA,Georgia,Resto de Europa,Resto del mundo,5
+D048,GRANADA,Granada,Resto de América,Resto del mundo,5
+D049,GRECIA,Grecia,Unión Europea,Unión Europea,3
+D050,GUINEA ECUATORIAL,Guinea Ecuatorial,África,Resto del mundo,5
+D051,HAITÍ,Haití,Resto de América,Resto del mundo,5
+D052,HUNGRÍA,Hungría,Unión Europea,Unión Europea,3
+D053,IRAQ,Iraq,Asia,Resto del mundo,5
+D054,IRÁN,Irán,Asia,Resto del mundo,5
+D055,IRLANDA,Irlanda,Unión Europea,Unión Europea,3
+D056,ISLA MADEIRA,Isla Madeira,Resto de Europa,Resto del mundo,5
+D057,ISLAS CANARIAS,Islas Canarias,Resto de Europa,Resto del mundo,5
+D058,ISLAS MALVINAS,Islas Malvinas,Resto de Europa,Resto del mundo,5
+D059,ISRAEL,Israel,Asia,Israel,4
+D060,ITALIA,Italia,Unión Europea,Unión Europea,3
+D061,JAMAICA,Jamaica,Resto de América,Resto del mundo,5
+D062,JAPÓN,Japón,Asia,Resto del mundo,5
+D063,JORDANIA,Jordania,Asia,Resto del mundo,5
+D064,KAZAJISTÁN,Kazajistán,Asia,Resto del mundo,5
+D065,KUWAIT,Kuwait,Asia,Resto del mundo,5
+D066,LIBERIA,Liberia,África,Resto del mundo,5
+D067,LIBIA,Libia,África,Resto del mundo,5
+D068,LITUANIA,Lituania,Unión Europea,Unión Europea,3
+D069,LÍBANO,Líbano,Asia,Resto del mundo,5
+D070,LUXEMBURGO,Luxemburgo,Unión Europea,Unión Europea,3
+D071,MACEDONIA,Macedonia,Resto de Europa,Resto del mundo,5
+D072,MADAGASCAR,Madagascar,África,Resto del mundo,5
+D073,MALASIA,Malasia,Asia,Resto del mundo,5
+D074,MALDIVAS,Maldivas,Asia,Resto del mundo,5
+D075,MALTA,Malta,Unión Europea,Unión Europea,3
+D076,MARRUECOS,Marruecos,África,Resto del mundo,5
+D077,MÉXICO,México,Norteamérica (USMCA),Resto del mundo,5
+D078,MOZAMBIQUE,Mozambique,África,Resto del mundo,5
+D079,NORUEGA,Noruega,Resto de Europa,Resto del mundo,5
+D080,NUEVA ZELANDA,Nueva Zelanda,Oceanía,Resto del mundo,5
+D081,OMÁN,Omán,Asia,Resto del mundo,5
+D082,PAÍSES BAJOS,Países Bajos,Unión Europea,Unión Europea,3
+D083,PALESTINA (ANP),Palestina (ANP),Asia,Resto del mundo,5
+D084,PANAMÁ,Panamá,Resto de América,Resto del mundo,5
+D085,PARAGUAY,Paraguay,Mercosur y Chile,Resto del mundo,5
+D086,PERÚ,Perú,Resto de América,Resto del mundo,5
+D087,POLINESIA FRANCESA,Polinesia Francesa,Oceanía,Resto del mundo,5
+D088,POLONIA,Polonia,Unión Europea,Unión Europea,3
+D089,PORTUGAL,Portugal,Unión Europea,Unión Europea,3
+D090,PROVEEDURÍA MARÍTIMA,Proveeduría marítima,Otros destinos,Resto del mundo,5
+D091,QATAR,Qatar,Asia,Resto del mundo,5
+D092,REINO UNIDO,Reino Unido,Resto de Europa,Resto del mundo,5
+D093,REPÚBLICA CHECA,República Checa,Unión Europea,Unión Europea,3
+D094,REPÚBLICA DEL CONGO,República del Congo,África,Resto del mundo,5
+D095,REPÚBLICA DOMINICANA,República Dominicana,Resto de América,Resto del mundo,5
+D096,REPÚBLICA POPULAR CHINA,China,Asia,China,1
+D097,RUMANIA,Rumania,Unión Europea,Unión Europea,3
+D098,SAN CRISTÓBAL Y NIEVES,San Cristóbal y Nieves,Resto de América,Resto del mundo,5
+D099,SANTO TOMÉ Y PRÍNCIPE,Santo Tomé y Príncipe,África,Resto del mundo,5
+D100,SENEGAL,Senegal,África,Resto del mundo,5
+D101,SERBIA,Serbia,Resto de Europa,Resto del mundo,5
+D102,SEYCHELLES,Seychelles,África,Resto del mundo,5
+D103,SIERRA LEONA,Sierra Leona,África,Resto del mundo,5
+D104,SINGAPUR,Singapur,Asia,Resto del mundo,5
+D105,SUDÁFRICA,Sudáfrica,África,Resto del mundo,5
+D106,SUECIA,Suecia,Unión Europea,Unión Europea,3
+D107,SUIZA,Suiza,Resto de Europa,Resto del mundo,5
+D108,SURINAM,Surinam,Resto de América,Resto del mundo,5
+D109,TAILANDIA,Tailandia,Asia,Resto del mundo,5
+D110,TRINIDAD Y TOBAGO,Trinidad y Tobago,Resto de América,Resto del mundo,5
+D111,TURQUÍA,Turquía,Resto de Europa,Resto del mundo,5
+D112,TÚNEZ,Túnez,África,Resto del mundo,5
+D113,UCRANIA,Ucrania,Resto de Europa,Resto del mundo,5
+D114,VENEZUELA,Venezuela,Mercosur y Chile,Resto del mundo,5
+D115,VIETNAM,Vietnam,Asia,Resto del mundo,5
+D116,ZONA FRANCA LIBERTAD,Zona Franca Libertad,Otros destinos,Resto del mundo,5
+D117,ZONA FRANCA MONTEVIDEO,Zona Franca Montevideo,Otros destinos,Resto del mundo,5
+D118,ZONA NEUTRAL PALESTINA,Zona neutral Palestina,Asia,Resto del mundo,5

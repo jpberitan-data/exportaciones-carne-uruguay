@@ -1,0 +1,33 @@
+table ProductosSector
+	lineageTag: ad3b1822-c416-44fa-85ad-cf19aa956420
+
+	column 'Producto'
+		dataType: string
+		lineageTag: 798c9f5e-faf7-4bdc-a011-bf39c5fc9d62
+		summarizeBy: none
+		sourceColumn: Producto
+		sortByColumn: 'Orden'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orden'
+		dataType: int64
+		isHidden
+		lineageTag: 417cad6b-42e1-4769-b822-a1b0c2895ade
+		summarizeBy: none
+		sourceColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ProductosSector = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "dim_producto_sector.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"Producto", type text}, {"Orden", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

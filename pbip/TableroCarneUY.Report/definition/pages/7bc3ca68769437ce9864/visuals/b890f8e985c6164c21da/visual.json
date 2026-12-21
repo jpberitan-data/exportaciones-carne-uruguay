@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "b890f8e985c6164c21da",
+  "position": {
+    "x": 560,
+    "y": 404,
+    "z": 3,
+    "width": 696,
+    "height": 300,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Productos2025"
+                    }
+                  },
+                  "Property": "Especie"
+                }
+              },
+              "queryRef": "Productos2025.Especie",
+              "nativeQueryRef": "Especie"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Productos2025"
+                    }
+                  },
+                  "Property": "Tipo"
+                }
+              },
+              "queryRef": "Productos2025.Tipo",
+              "nativeQueryRef": "Tipo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Productos2025"
+                    }
+                  },
+                  "Property": "Presentacion"
+                }
+              },
+              "queryRef": "Productos2025.Presentacion",
+              "nativeQueryRef": "Presentacion"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Productos (M USD)"
+                }
+              },
+              "queryRef": "Medidas.Productos (M USD)",
+              "nativeQueryRef": "Productos (M USD)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Productos toneladas (peso embarque)"
+                }
+              },
+              "queryRef": "Medidas.Productos toneladas (peso embarque)",
+              "nativeQueryRef": "Productos toneladas (peso embarque)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Precio producto (USD/t peso embarque)"
+                }
+              },
+              "queryRef": "Medidas.Precio producto (USD/t peso embarque)",
+              "nativeQueryRef": "Precio producto (USD/t peso embarque)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Participación producto %"
+                }
+              },
+              "queryRef": "Medidas.Participación producto %",
+              "nativeQueryRef": "Participación producto %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "Productos (M USD)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2025: detalle por presentación'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

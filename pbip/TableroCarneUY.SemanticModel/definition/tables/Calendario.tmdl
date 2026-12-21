@@ -1,0 +1,79 @@
+table Calendario
+	dataCategory: Time
+	lineageTag: 5c9956dd-14b1-40db-b679-d947c8c094aa
+
+	column 'Date'
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 95f26807-51b7-4bc6-93b3-d46f6f3e5b07
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'InicioMes'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: a1e2a873-da5b-4664-9636-23c3090ba708
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [InicioMes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Año'
+		dataType: int64
+		formatString: 0
+		lineageTag: 40d5a6ce-640a-421b-aa17-0b1d973c4d91
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Año]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MesNum'
+		dataType: int64
+		isHidden
+		lineageTag: fc3df0c6-c0de-4bf4-afba-87131236cb77
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MesNum]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mes'
+		dataType: string
+		lineageTag: f9b7fedc-743b-43bc-8382-07bbe843d440
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+		sortByColumn: 'MesNum'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AñoMesNum'
+		dataType: int64
+		isHidden
+		lineageTag: 896321fd-6472-4ec4-b3b5-dc40eb0cf69d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [AñoMesNum]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario = calculated
+		mode: import
+		source =
+				VAR Base = CALENDAR ( DATE ( 1980, 1, 1 ), DATE ( 2027, 12, 31 ) )
+				RETURN
+				    ADDCOLUMNS (
+				        Base,
+				        "InicioMes", DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 ),
+				        "Año", YEAR ( [Date] ),
+				        "MesNum", MONTH ( [Date] ),
+				        "Mes", SWITCH ( MONTH ( [Date] ), 1, "ene", 2, "feb", 3, "mar", 4, "abr", 5, "may", 6, "jun", 7, "jul", 8, "ago", 9, "set", 10, "oct", 11, "nov", 12, "dic" ),
+				        "AñoMesNum", YEAR ( [Date] ) * 100 + MONTH ( [Date] )
+				    )
+

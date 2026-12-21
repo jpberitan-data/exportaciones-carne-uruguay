@@ -1,0 +1,67 @@
+table Destinos
+	lineageTag: 475b5916-c802-4f29-b84d-302543802db9
+
+	column 'CodDestino'
+		dataType: string
+		isHidden
+		lineageTag: e655661c-667f-46dd-88a0-8b33d2a062d2
+		summarizeBy: none
+		sourceColumn: CodDestino
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DestinoINAC'
+		dataType: string
+		isHidden
+		lineageTag: 738b9430-7cc5-47eb-a594-a3ad50101e38
+		summarizeBy: none
+		sourceColumn: DestinoINAC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Destino'
+		dataType: string
+		lineageTag: e610f617-2aee-40d3-b750-30d752920547
+		summarizeBy: none
+		sourceColumn: Destino
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mercado'
+		dataType: string
+		lineageTag: 4d46f6e2-f617-4a53-8e59-90a52b892688
+		summarizeBy: none
+		sourceColumn: Mercado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GrupoDestino'
+		dataType: string
+		lineageTag: 61335b10-f8c9-402a-b7af-6bd049612d46
+		summarizeBy: none
+		sourceColumn: GrupoDestino
+		sortByColumn: 'OrdenGrupo'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OrdenGrupo'
+		dataType: int64
+		isHidden
+		lineageTag: 7e76f5a9-6770-48f5-a700-10f522cf6522
+		summarizeBy: none
+		sourceColumn: OrdenGrupo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Destinos = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "dim_destino.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"CodDestino", type text}, {"DestinoINAC", type text}, {"Destino", type text}, {"Mercado", type text}, {"GrupoDestino", type text}, {"OrdenGrupo", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

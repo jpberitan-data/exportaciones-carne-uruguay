@@ -1,0 +1,84 @@
+table Productos2025
+	lineageTag: a66eb259-710f-443e-a3ce-4dd148e62b0b
+
+	column 'Anio'
+		dataType: int64
+		formatString: 0
+		lineageTag: 032f529a-aa0a-410c-b0c2-9e288eb17e4d
+		summarizeBy: none
+		sourceColumn: Anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ClaveProducto'
+		dataType: string
+		isHidden
+		lineageTag: e1f0bb20-d9ed-4498-86d6-4099c004e7a0
+		summarizeBy: none
+		sourceColumn: ClaveProducto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Especie'
+		dataType: string
+		lineageTag: d1894a96-cf00-4236-92bf-68adcd25a47c
+		summarizeBy: none
+		sourceColumn: Especie
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo'
+		dataType: string
+		lineageTag: 2373d64a-1bbe-4c56-9599-ce4d81d29b5a
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Presentacion'
+		dataType: string
+		lineageTag: c253ddf0-6046-4df6-9712-8519a347ed86
+		summarizeBy: none
+		sourceColumn: Presentacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TonPesoEmbarque'
+		dataType: double
+		formatString: #,0
+		lineageTag: 2ed301ca-227d-408e-adfc-7e5337308912
+		summarizeBy: none
+		sourceColumn: TonPesoEmbarque
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TonPesoCanal'
+		dataType: double
+		formatString: #,0
+		lineageTag: 15247253-df8b-470d-a487-6db29f51edc7
+		summarizeBy: none
+		sourceColumn: TonPesoCanal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'USD'
+		dataType: double
+		formatString: #,0
+		lineageTag: de6c99e3-301b-4dd3-ae67-4027410e7998
+		summarizeBy: none
+		sourceColumn: USD
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Productos2025 = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "exp_productos_2025.csv"), [Delimiter = ",", Columns = 8, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"Anio", Int64.Type}, {"ClaveProducto", type text}, {"Especie", type text}, {"Tipo", type text}, {"Presentacion", type text}, {"TonPesoEmbarque", type number}, {"TonPesoCanal", type number}, {"USD", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

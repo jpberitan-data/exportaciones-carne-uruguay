@@ -1,0 +1,20 @@
+relationship 87900051-411f-42b2-b2b7-ed23c1989de2
+	fromColumn: ExpDestino.Fecha
+	toColumn: Calendario.Date
+
+relationship 03964ce6-1270-41e1-896f-869cce5766c5
+	fromColumn: ExpMensual.Fecha
+	toColumn: Calendario.Date
+
+relationship 2fcbdf80-4054-4b16-bd01-853deb339bde
+	fromColumn: SectorAnual.Fecha
+	toColumn: Calendario.Date
+
+relationship 868e6401-d8ba-4bd7-8b68-19aae600fd32
+	fromColumn: ExpDestino.CodDestino
+	toColumn: Destinos.CodDestino
+
+relationship fb44f778-b00b-48de-8a67-89b6823d2d8c
+	fromColumn: SectorAnual.Producto
+	toColumn: ProductosSector.Producto
+

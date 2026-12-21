@@ -1,0 +1,19 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-UY
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["CarpetaDatos", "Destinos", "ExpDestino", "ExpMensual", "ProductosSector", "SectorAnual", "Productos2025"]
+
+ref table Calendario
+ref table Destinos
+ref table ExpDestino
+ref table ExpMensual
+ref table ProductosSector
+ref table SectorAnual
+ref table Productos2025
+ref table Medidas
+

@@ -1,0 +1,50 @@
+Anio,ClaveProducto,Especie,Tipo,Presentacion,TonPesoEmbarque,TonPesoCanal,USD
+2025,Carne bovina | Refrigerada | Congelada,Carne bovina,Refrigerada,Congelada,340337.596,455495.011,2016703142.36
+2025,Carne bovina | Refrigerada | Enfriada,Carne bovina,Refrigerada,Enfriada,49794.289,69346.396,653493519.24
+2025,Carne bovina | Producto cárnico bovino | Congelado,Carne bovina,Producto cárnico bovino,Congelado,4297.056,6356.458,33973285.47
+2025,Carne bovina | Producto cárnico bovino | Conserva,Carne bovina,Producto cárnico bovino,Conserva,2440.729,7156.217,14669355.89
+2025,Carne bovina | Producto cárnico bovino | Humedad controlada,Carne bovina,Producto cárnico bovino,Humedad controlada,1492.006,7387.076,30018391.73
+2025,Carne bovina | Producto cárnico bovino | Cocido-congelado,Carne bovina,Producto cárnico bovino,Cocido-congelado,21.98,54.95,18619.26
+2025,Carne ovina | Refrigerada | Congelada,Carne ovina,Refrigerada,Congelada,10963.05,13297.399,75519017.18
+2025,Carne ovina | Refrigerada | Enfriada,Carne ovina,Refrigerada,Enfriada,0.061,0.13,1098.0
+2025,Carne ovina | Producto cárnico ovino | Congelado,Carne ovina,Producto cárnico ovino,Congelado,26.659,0.0,26571.47
+2025,Carne equina | Refrigerada | Congelada,Carne equina,Refrigerada,Congelada,3811.446,5774.341,16770665.33
+2025,Carne equina | Refrigerada | Enfriada,Carne equina,Refrigerada,Enfriada,2252.236,3816.919,14373685.37
+2025,Carne porcina | Producto cárnico porcino | Fresco,Carne porcina,Producto cárnico porcino,Fresco,0.327,0.0,1904.42
+2025,Carne porcina | Producto cárnico porcino | Humedad controlada,Carne porcina,Producto cárnico porcino,Humedad controlada,2.146,0.0,13603.09
+2025,Carne porcina | Producto cárnico porcino | Cocido,Carne porcina,Producto cárnico porcino,Cocido,29.15,0.0,69123.08
+2025,Carne de ave | Refrigerada | Congelada,Carne de ave,Refrigerada,Congelada,702.023,702.023,948396.62
+2025,Menudencias | Bovinas | Congeladas,Menudencias,Bovinas,Congeladas,39984.739,0.0,172637875.47
+2025,Menudencias | Bovinas | Enfriadas,Menudencias,Bovinas,Enfriadas,0.057,0.0,642.71
+2025,Menudencias | Bovinas | Cocidas-congeladas,Menudencias,Bovinas,Cocidas-congeladas,378.367,0.0,1088201.63
+2025,Menudencias | Ovinas | Congeladas,Menudencias,Ovinas,Congeladas,321.699,0.0,474139.73
+2025,Menudencias | Equinas | Congeladas,Menudencias,Equinas,Congeladas,475.41,0.0,1749369.05
+2025,Menudencias | Equinas | Enfriadas,Menudencias,Equinas,Enfriadas,3.46,0.0,24554.3
+2025,Producto cárnico genérico | Producto cárnico genérico | Fresco,Producto cárnico genérico,Producto cárnico genérico,Fresco,2.801,0.0,15058.03
+2025,Producto cárnico genérico | Producto cárnico genérico | Humedad controlada,Producto cárnico genérico,Producto cárnico genérico,Humedad controlada,3.25,0.0,17689.21
+2025,Producto cárnico genérico | Producto cárnico genérico | Cocido,Producto cárnico genérico,Producto cárnico genérico,Cocido,1.679,0.0,8214.24
+2025,Subproducto residual comestible | Bovino | Congelado,Subproducto residual comestible,Bovino,Congelado,77874.84,0.0,89335389.61
+2025,Subproducto residual comestible | Ovino | Congelado,Subproducto residual comestible,Ovino,Congelado,419.042,0.0,476936.08
+2025,Subproducto residual comestible | Equino | Congelado,Subproducto residual comestible,Equino,Congelado,1555.686,0.0,4870601.83
+2025,Subproducto residual comestible | De ave | Genérico,Subproducto residual comestible,De ave,Genérico,135.0,0.0,81385.02
+2025,Subproducto residual comestible | De ave | Congelado,Subproducto residual comestible,De ave,Congelado,371.61,0.0,140759.04
+2025,Subproducto primario para uso industrial | Genérico | Genérico,Subproducto primario para uso industrial,Genérico,Genérico,21.095,0.0,116311.3
+2025,Subproducto primario para uso industrial | Bovino | Genérico,Subproducto primario para uso industrial,Bovino,Genérico,108931.655,0.0,117124207.16
+2025,Subproducto primario para uso industrial | Bovino | Congelado,Subproducto primario para uso industrial,Bovino,Congelado,598.168,0.0,754718.03
+2025,Subproducto primario para uso industrial | Ovino | Genérico,Subproducto primario para uso industrial,Ovino,Genérico,301.6,0.0,339672.65
+2025,Subproducto primario para uso industrial | Ovino | Congelado,Subproducto primario para uso industrial,Ovino,Congelado,18.035,0.0,16365.68
+2025,Subproducto primario para uso industrial | Equino | Genérico,Subproducto primario para uso industrial,Equino,Genérico,2577.85,0.0,2851961.13
+2025,Subproducto primario para uso industrial | Equino | Congelado,Subproducto primario para uso industrial,Equino,Congelado,740.762,0.0,1598893.64
+2025,Subproducto industrializado | Genérico | Genérico,Subproducto industrializado,Genérico,Genérico,44873.802,0.0,24366265.37
+2025,Subproducto industrializado | Bovino | Genérico,Subproducto industrializado,Bovino,Genérico,88.967,0.0,5633924.71
+2025,Subproducto industrializado | Bovino | Humedad controlada,Subproducto industrializado,Bovino,Humedad controlada,2655.007,0.0,9628689.12
+2025,Subproducto industrializado | Ovino | Congelado,Subproducto industrializado,Ovino,Congelado,150.059,0.0,355066.76
+2025,Subproducto industrializado | Ovino | Humedad controlada,Subproducto industrializado,Ovino,Humedad controlada,178.795,0.0,431572.99
+2025,Subproducto industrializado | Equino | Congelado,Subproducto industrializado,Equino,Congelado,68.531,0.0,263810.98
+2025,Subproducto industrializado | Equino | Humedad controlada,Subproducto industrializado,Equino,Humedad controlada,22.4,0.0,102794.5
+2025,Subproducto industrializado | Porcino | Humedad controlada,Subproducto industrializado,Porcino,Humedad controlada,5.67,0.0,56085.88
+2025,Subproducto industrializado | De ave | Genérico,Subproducto industrializado,De ave,Genérico,895.28,0.0,396041.51
+2025,Subproducto industrializado | De ave | Congelado,Subproducto industrializado,De ave,Congelado,51.99,0.0,18508.24
+2025,Producto cárnico para alimentación animal | Genérico | Genérico,Producto cárnico para alimentación animal,Genérico,Genérico,3069.448,0.0,3340107.11
+2025,Producto cárnico para alimentación animal | Genérico | Congelado,Producto cárnico para alimentación animal,Genérico,Congelado,222.403,0.0,174781.2
+2025,Producto cárnico para alimentación animal | Ovino | Congelado,Producto cárnico para alimentación animal,Ovino,Congelado,838.825,0.0,1242921.62

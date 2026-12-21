@@ -1,0 +1,52 @@
+table ExpDestino
+	lineageTag: be7e066c-5093-4a98-8a26-99cc1faaa862
+
+	column 'Fecha'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 2711dd57-0483-49e2-90b5-90a307a5d383
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CodDestino'
+		dataType: string
+		isHidden
+		lineageTag: cd059863-88d2-4216-8c35-4908ca0265ca
+		summarizeBy: none
+		sourceColumn: CodDestino
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Toneladas'
+		dataType: double
+		formatString: #,0
+		lineageTag: 73ffa57d-e387-463b-a985-92c635a0d65e
+		summarizeBy: none
+		sourceColumn: Toneladas
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MilesUSD'
+		dataType: double
+		formatString: #,0
+		lineageTag: ec64ddbc-d535-492b-b4be-d1f9f8f29737
+		summarizeBy: none
+		sourceColumn: MilesUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ExpDestino = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "exp_bovina_destino.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"Fecha", type date}, {"CodDestino", type text}, {"Toneladas", type number}, {"MilesUSD", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "1bf9725a5b137d553962",
+  "position": {
+    "x": 860,
+    "y": 224,
+    "z": 12,
+    "width": 396,
+    "height": 236,
+    "tabOrder": 12
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Var sector cárnico año %"
+                }
+              },
+              "queryRef": "Medidas.Var sector cárnico año %",
+              "nativeQueryRef": "Var sector cárnico año %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Var bovina año %"
+                }
+              },
+              "queryRef": "Medidas.Var bovina año %",
+              "nativeQueryRef": "Var bovina año %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Var toneladas bovinas año %"
+                }
+              },
+              "queryRef": "Medidas.Var toneladas bovinas año %",
+              "nativeQueryRef": "Var toneladas bovinas año %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Var precio bovino año %"
+                }
+              },
+              "queryRef": "Medidas.Var precio bovino año %",
+              "nativeQueryRef": "Var precio bovino año %"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cambio contra el año anterior'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
