@@ -180,6 +180,16 @@ VAR Part = DIVIDE ( MAXX ( Top1, [@v] ), SUMX ( Tabla, [@v] ) )
 RETURN
     IF ( NOT ISBLANK ( Nombre ), "En " & A & ", el primer destino de la carne bovina fue " & Nombre & ", con el " & FORMAT ( Part, "0%" ) & " del valor exportado." )''')
 
+# Línea de variación bajo cada tarjeta (texto y color, verde si sube y ladrillo si baja)
+for base, var in [('sector', 'Var sector cárnico año %'), ('bovina', 'Var bovina año %'),
+                  ('precio', 'Var precio bovino año %'), ('toneladas', 'Var toneladas bovinas año %')]:
+    m(f'Delta {base} (texto)', 'Tarjetas', None, f'''
+VAR V = [{var}]
+VAR A = [Año de referencia]
+RETURN
+    IF ( NOT ISBLANK ( V ), FORMAT ( V, "+0.0%;-0.0%;0.0%" ) & " contra " & ( A - 1 ) )''')
+    m(f'Delta {base} (color)', 'Tarjetas', None, f'IF ( [{var}] < 0, "#C0392B", "#1A8F4A" )')
+
 mb = ''
 for name, folder, fmt, dax, desc in M:
     if desc: mb += f'\t/// {desc}\n'
@@ -238,6 +248,14 @@ def vis(page, key, vtype, x, y, wd, ht, roles=None, title=None, sort=None, objec
            "position": {"x": x, "y": y, "z": z, "width": wd, "height": ht, "tabOrder": z}, "visual": v}
     wj(f'{RP}/definition/pages/{hx(page)}/visuals/{name}/visual.json', obj)
     return name
+def delta(page, key, x, y, wd, base, z):
+    """Tarjeta chica y sin caja con la variación, apoyada en la parte baja de la tarjeta principal."""
+    name = vis(page, key, 'card', x + 6, y + 82, wd - 12, 32, roles={"Values": [F_meas(f'Delta {base} (texto)')]},
+               objects={"labels": [{"properties": {"fontSize": L("10D"), "color": {"solid": {"color": {"expr": F_meas(f'Delta {base} (color)')}}}}}],
+                        "categoryLabels": [{"properties": {"show": L("false")}}]}, z=z)
+    f = f'{RP}/definition/pages/{hx(page)}/visuals/{name}/visual.json'; j = json.load(open(f))
+    j['visual']['visualContainerObjects'] = {k: [{"properties": {"show": L("false")}}] for k in ('background', 'border', 'dropShadow', 'title')}
+    wj(f, j)
 def textbox(page, key, x, y, wd, ht, runs):
     paras = [{"textRuns": [{"value": t, "textStyle": st} for t, st in para]} for para in runs]
     return vis(page, key, 'textbox', x, y, wd, ht, objects={"general": [{"properties": {"paragraphs": paras}}]})
@@ -271,6 +289,7 @@ cards = [('k1', 'Sector cárnico año (M USD)', 'Sector cárnico (millones USD)'
          ('k3', 'Precio bovino año (USD/t)', 'Precio bovino (USD/t peso canal)'), ('k4', 'Toneladas bovinas año', 'Carne bovina (toneladas peso canal)')]
 for i, (k, meas, t) in enumerate(cards):
     vis(p, k, 'card', 24 + i * 310, 88, 294, 120, roles={"Values": [F_meas(meas)]}, title=t, z=i + 1)
+    delta(p, k + 'd', 24 + i * 310, 88, 294, ['sector', 'bovina', 'precio', 'toneladas'][i], 20 + i)
 t1 = vis(p, 'valor', 'clusteredColumnChart', 24, 224, 820, 236, roles={"Category": [F_col('Calendario', 'Año')], "Y": [F_meas('Exportaciones bovinas (M USD)')]},
          title='Carne bovina exportada por año (millones USD, 1980-2025)', z=10)
 t2 = vis(p, 'precio', 'lineChart', 24, 476, 820, 228, roles={"Category": [F_col('Calendario', 'Año')], "Y": [F_meas('Precio bovino (USD/t peso canal)')]},

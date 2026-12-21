@@ -1,5 +1,5 @@
 expression CarpetaDatos = "C:\TableroCarneUY\datos\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: 15044c5d-6149-4735-b031-2c69348a1584
+	lineageTag: b2ab565c-1325-4c9f-ba10-22fd2420ad3d
 
 	annotation PBI_NavigationStepName = Navegación
 

@@ -1,11 +1,11 @@
 table SectorAnual
-	lineageTag: 7bed80fe-e39b-4f19-bd64-d7e864e89d1f
+	lineageTag: 77a5d705-322c-4b1a-90f4-4485d9b0e998
 
 	column 'Fecha'
 		dataType: dateTime
 		isHidden
 		formatString: Short Date
-		lineageTag: 2bb7b70a-4123-45a4-9f80-eefd5ccd2c2a
+		lineageTag: 9f2c35a6-8097-4df5-a9ba-296d618ea2d1
 		summarizeBy: none
 		sourceColumn: Fecha
 
@@ -14,7 +14,7 @@ table SectorAnual
 	column 'Producto'
 		dataType: string
 		isHidden
-		lineageTag: 07b747ee-0974-4a07-9899-aab887ac0aec
+		lineageTag: ddfb1a97-c8da-445f-994c-f53940c65b71
 		summarizeBy: none
 		sourceColumn: Producto
 
@@ -23,7 +23,7 @@ table SectorAnual
 	column 'MillonesUSD'
 		dataType: double
 		formatString: #,0
-		lineageTag: d44d23cb-960d-4e19-b4d1-ea810aabda30
+		lineageTag: d9f2dc64-6dcc-4cce-835d-2a718a39413b
 		summarizeBy: none
 		sourceColumn: MillonesUSD
 
