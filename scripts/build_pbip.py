@@ -357,7 +357,8 @@ slicer_año(p, 1076, 12, 180, 64)
 for i, (k, meas, t) in enumerate([('e1', 'Efecto volumen (M USD)', 'Por más toneladas (millones USD)'), ('e2', 'Efecto precio (M USD)', 'Por mejor precio (millones USD)'), ('e3', 'Parte del precio %', 'Parte del aumento que explica el precio')]):
     vis(p, k, 'card', 24 + i * 310, 88, 294, 120, roles={"Values": [F_meas(meas)]}, title=t, z=i + 1)
 vis(p, 'cascada', 'waterfallChart', 24, 224, 920, 480, roles={"Category": [F_col('Efectos', 'Efecto')], "Y": [F_meas('Puente (M USD)')]},
-    title='De las exportaciones del año anterior a las del año elegido (millones USD)', sort=(F_col('Efectos', 'Efecto'), 'Ascending'), z=10)
+    title='De las exportaciones del año anterior a las del año elegido (millones USD)', sort=(F_col('Efectos', 'Efecto'), 'Ascending'), z=10,
+    objects={"sentimentColors": [{"properties": {"increaseFill": {"solid": {"color": {"expr": {"Literal": {"Value": "'#1E8463'"}}}}}, "decreaseFill": {"solid": {"color": {"expr": {"Literal": {"Value": "'#C25B4A'"}}}}}, "totalFill": {"solid": {"color": {"expr": {"Literal": {"Value": "'#BF8A30'"}}}}}}}]})
 vis(p, 'control', 'card', 960, 88, 296, 120, roles={"Values": [F_meas('Control puente (M USD)')]}, title='Control: total menos efectos (tiene que dar 0)', z=4)
 textbox(p, 'insight', 960, 224, 296, 480, [[('Cómo leerlo', H)], [('La primera barra es el año anterior. La segunda suma las toneladas extra al precio de ese año. La tercera suma el cambio de precio sobre las toneladas del año. La última barra es el total del año elegido.', TXTS)], [('', TXTS)], [('En 2025, de los USD 653 millones extra contra 2024, 210 vinieron de más toneladas y 444 del precio.', TXTS)]])
 
