@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "38c8a3469f0abfd33e14",
+  "position": {
+    "x": 960,
+    "y": 224,
+    "z": 0,
+    "width": 296,
+    "height": 480,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Cómo leerlo",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt",
+                      "color": "#14563F",
+                      "fontFamily": "Roboto"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "La primera barra es el año anterior. La segunda suma las toneladas extra al precio de ese año. La tercera suma el cambio de precio sobre las toneladas del año. La última barra es el total del año elegido.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1E2A26",
+                      "fontFamily": "Roboto"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1E2A26",
+                      "fontFamily": "Roboto"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "En 2025, de los USD 653 millones extra contra 2024, 210 vinieron de más toneladas y 444 del precio.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1E2A26",
+                      "fontFamily": "Roboto"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

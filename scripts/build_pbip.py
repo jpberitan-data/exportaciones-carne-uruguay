@@ -17,7 +17,7 @@ def wj(path, obj): w(path, json.dumps(obj, ensure_ascii=False, indent=2) + '\n')
 wj(f'{SM}/definition.pbism', {"$schema": "https://developer.microsoft.com/json-schemas/fabric/item/semanticModel/definitionProperties/1.0.0/schema.json", "version": "4.0", "settings": {}})
 wj(f'{SM}/.platform', {"$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json", "metadata": {"type": "SemanticModel", "displayName": NAME}, "config": {"version": "2.0", "logicalId": g()}})
 w(f'{SM}/definition/database.tmdl', 'database\n\tcompatibilityLevel: 1567\n\n')
-tables = ['Calendario', 'Destinos', 'ExpDestino', 'ExpMensual', 'ProductosSector', 'SectorAnual', 'Productos2025', 'Medidas']
+tables = ['Calendario', 'Efectos', 'Destinos', 'ExpDestino', 'ExpMensual', 'ProductosSector', 'SectorAnual', 'Productos2025', 'Medidas']
 queries = ['CarpetaDatos', 'Destinos', 'ExpDestino', 'ExpMensual', 'ProductosSector', 'SectorAnual', 'Productos2025']
 w(f'{SM}/definition/model.tmdl', 'model Model\n\tculture: es-ES\n\tdefaultPowerBIDataSourceVersion: powerBI_V3\n\tsourceQueryCulture: es-UY\n\tdataAccessOptions\n\t\tlegacyRedirects\n\t\treturnErrorValuesAsNull\n\n'
   + 'annotation PBI_QueryOrder = ' + json.dumps(queries) + '\n\n'
@@ -90,6 +90,11 @@ body += col('AñoMesNum', 'int64', '[AñoMesNum]', calc=True, hidden=True)
 body += "\tpartition Calendario = calculated\n\t\tmode: import\n\t\tsource =\n" + ''.join(f'\t\t\t\t{l}\n' for l in cal_src.split('\n')) + '\n'
 w(f'{SM}/definition/tables/Calendario.tmdl', f"table Calendario\n\tdataCategory: Time\n\tlineageTag: {g()}\n\n" + body)
 
+# Efectos del puente (tabla calculada desconectada: categorías de la cascada)
+body = col('Efecto', 'string', '[Efecto]', calc=True, sortby='Orden') + col('Orden', 'int64', '[Orden]', calc=True, hidden=True)
+body += "\tpartition Efectos = calculated\n\t\tmode: import\n\t\tsource = DATATABLE ( \"Efecto\", STRING, \"Orden\", INTEGER, { { \"Año anterior\", 1 }, { \"Más toneladas\", 2 }, { \"Mejor precio\", 3 } } )\n\n"
+w(f'{SM}/definition/tables/Efectos.tmdl', f"table Efectos\n\tlineageTag: {g()}\n\n" + body)
+
 # ---------------- medidas ----------------
 M = []  # (nombre, carpeta, formato, dax, descripción)
 def m(name, folder, fmt, dax, desc=''): M.append((name, folder, fmt, dax.strip('\n'), desc))
@@ -154,6 +159,22 @@ m('Productos (M USD)', 'Productos 2025', '#,0.0', 'DIVIDE ( SUM ( Productos2025[
 m('Productos toneladas (peso embarque)', 'Productos 2025', '#,0', 'SUM ( Productos2025[TonPesoEmbarque] )')
 m('Precio producto (USD/t peso embarque)', 'Productos 2025', '#,0', 'DIVIDE ( SUM ( Productos2025[USD] ), SUM ( Productos2025[TonPesoEmbarque] ) )')
 m('Participación producto %', 'Productos 2025', '0.0%', 'DIVIDE ( SUM ( Productos2025[USD] ), CALCULATE ( SUM ( Productos2025[USD] ), REMOVEFILTERS ( Productos2025 ) ) )', 'Parte del total exportado por el sector cárnico en 2025.')
+
+# Puente: año anterior + efecto volumen + efecto precio = año de referencia
+P0 = en_año("[Precio bovino (USD/t peso canal)]", 1); P1 = en_año("[Precio bovino (USD/t peso canal)]")
+T0 = en_año("[Toneladas bovinas (peso canal)]", 1); T1 = en_año("[Toneladas bovinas (peso canal)]")
+m('Efecto volumen (M USD)', 'Puente', '+#,0;-#,0;0', f"{AÑO}\nRETURN\n    ( {T1} - {T0} ) * {P0} / 1000000", 'Toneladas extra valuadas al precio del año anterior.')
+m('Efecto precio (M USD)', 'Puente', '+#,0;-#,0;0', f"{AÑO}\nRETURN\n    ( {P1} - {P0} ) * {T1} / 1000000", 'Cambio de precio aplicado a las toneladas del año.')
+m('Parte del precio %', 'Puente', '0%', 'DIVIDE ( [Efecto precio (M USD)], [Efecto volumen (M USD)] + [Efecto precio (M USD)] )', 'Qué parte del aumento explica el precio.')
+m('Control puente (M USD)', 'Puente', '0.0', f"{AÑO}\nRETURN\n    {en_año('[Exportaciones bovinas (M USD)]')} - {en_año('[Exportaciones bovinas (M USD)]', 1)} - [Efecto volumen (M USD)] - [Efecto precio (M USD)]", 'Tiene que dar 0: los dos efectos suman la variación total.')
+m('Puente (M USD)', 'Puente', '#,0', f"""{AÑO}
+RETURN
+    SWITCH (
+        SELECTEDVALUE ( Efectos[Efecto] ),
+        "Año anterior", {en_año('[Exportaciones bovinas (M USD)]', 1)},
+        "Más toneladas", [Efecto volumen (M USD)],
+        "Mejor precio", [Efecto precio (M USD)]
+    )""", 'Valores de la cascada: arranca en el año anterior y suma los dos efectos.')
 
 # Formato y textos
 m('Color barra destino', 'Formato', '', '''
@@ -270,19 +291,20 @@ def subtitulo(page):
 B = {"fontWeight": "bold", "fontSize": "20pt", "color": "#252423"}
 H = {"fontWeight": "bold", "fontSize": "12pt", "color": "#252423"}
 TXTS = {"fontSize": "12pt", "color": "#252423"}
-pages = [('p1', 'Resumen'), ('p2', 'Destinos'), ('p3', 'Productos')]
+pages = [('p1', '1 · El récord'), ('pb', '2 · De dónde salió'), ('p2', '3 · Quién paga más'), ('p3', '4 · Qué se vende')]
 no_filtrar = {}  # página -> visuales que NO deben filtrarse por el segmentador de año (series históricas)
 
-INS1 = ('2025 fue récord: el sector cárnico exportó casi USD 3.300 millones y la carne bovina USD 2.749 millones, '
-        'a un precio promedio de USD 5.036 por tonelada peso canal, el más alto de la serie en dólares corrientes.')
-INS2 = ('Estados Unidos volvió a ser el primer comprador de carne bovina en 2024, algo que no pasaba desde 2012, y amplió la distancia en 2025 (34% contra 26% del valor). '
-        'China compró casi las mismas toneladas (192 mil contra 189 mil), pero pagó USD 3.771 por tonelada y Estados Unidos USD 5.001.')
+INS1 = ('2025 rompió el récord en dólares, pero no en toneladas: la carne bovina dejó USD 2.749 millones con 546 mil toneladas, '
+        'menos que las 572 mil de 2021. El récord lo hizo el precio: USD 5.036 por tonelada peso canal, el más alto de la serie en dólares corrientes.')
+INS2 = ('China y Estados Unidos compraron casi las mismas toneladas en 2025 (192 mil contra 189 mil), pero no pagaron lo mismo: '
+        'China USD 3.771 por tonelada y Estados Unidos USD 5.001, un 33% más. Estados Unidos volvió a ser el primer comprador en 2024, '
+        'algo que no pasaba desde 2012, y en 2025 se llevó el 34% del valor contra 26% de China.')
 INS3 = ('La carne bovina es el 83% de lo que exporta el sector. La enfriada es solo el 12,5% de las toneladas bovinas, '
         'pero aporta el 24% del valor: se vende a USD 13.124 por tonelada, más del doble que la congelada (USD 5.926).')
 
 # Página 1: Resumen
 p = 'p1'
-textbox(p, 'titulo', 24, 12, 720, 64, [[('Exportaciones de carne de Uruguay', B)]])
+textbox(p, 'titulo', 24, 12, 720, 64, [[('Récord en dólares, no en toneladas', B)]])
 subtitulo(p)
 s1 = slicer_año(p, 1076, 12, 180, 64)
 cards = [('k1', 'Sector cárnico año (M USD)', 'Sector cárnico (millones USD)'), ('k2', 'Bovina año (M USD)', 'Carne bovina (millones USD)'),
@@ -301,7 +323,7 @@ no_filtrar[p] = (s1, [t1, t2])
 
 # Página 2: Destinos
 p = 'p2'
-textbox(p, 'titulo', 24, 12, 720, 64, [[('A dónde va la carne bovina', B)]])
+textbox(p, 'titulo', 24, 12, 720, 64, [[('Mismas toneladas, distinto precio', B)]])
 subtitulo(p)
 s2 = slicer_año(p, 1076, 12, 180, 64)
 bar_color = {"dataPoint": [{"properties": {"fill": {"solid": {"color": {"expr": F_meas('Color barra destino')}}}}}]}
@@ -317,7 +339,7 @@ no_filtrar[p] = (s2, [t3])
 
 # Página 3: Productos
 p = 'p3'
-textbox(p, 'titulo', 24, 12, 720, 64, [[('Qué exporta el sector cárnico', B)]])
+textbox(p, 'titulo', 24, 12, 720, 64, [[('La enfriada vale más del doble', B)]])
 subtitulo(p)
 t4 = vis(p, 'sector', 'columnChart', 24, 88, 820, 300, roles={"Category": [F_col('Calendario', 'Año')], "Series": [F_col('ProductosSector', 'Producto')], "Y": [F_meas('Exportaciones sector cárnico (M USD)')]},
          title='Exportaciones del sector cárnico por producto (millones USD, 1980-2025)', z=1)
@@ -326,6 +348,18 @@ vis(p, 'especie', 'clusteredBarChart', 24, 404, 520, 300, roles={"Category": [F_
 vis(p, 'detalle', 'tableEx', 560, 404, 696, 300, roles={"Values": [F_col('Productos2025', 'Especie'), F_col('Productos2025', 'Tipo'), F_col('Productos2025', 'Presentacion'), F_meas('Productos (M USD)'), F_meas('Productos toneladas (peso embarque)'), F_meas('Precio producto (USD/t peso embarque)'), F_meas('Participación producto %')]},
     title='2025: detalle por presentación', sort=(F_meas('Productos (M USD)'), 'Descending'), z=3)
 textbox(p, 'insight', 860, 88, 396, 300, [[('Lo que muestran los datos', H)], [(INS3, TXTS)]])
+
+# Página 2: el puente (historia: de dónde salió el récord)
+p = 'pb'
+textbox(p, 'titulo', 24, 12, 720, 64, [[('El precio puso 2 de cada 3 dólares nuevos', B)]])
+subtitulo(p)
+slicer_año(p, 1076, 12, 180, 64)
+for i, (k, meas, t) in enumerate([('e1', 'Efecto volumen (M USD)', 'Por más toneladas (millones USD)'), ('e2', 'Efecto precio (M USD)', 'Por mejor precio (millones USD)'), ('e3', 'Parte del precio %', 'Parte del aumento que explica el precio')]):
+    vis(p, k, 'card', 24 + i * 310, 88, 294, 120, roles={"Values": [F_meas(meas)]}, title=t, z=i + 1)
+vis(p, 'cascada', 'waterfallChart', 24, 224, 920, 480, roles={"Category": [F_col('Efectos', 'Efecto')], "Y": [F_meas('Puente (M USD)')]},
+    title='De las exportaciones del año anterior a las del año elegido (millones USD)', sort=(F_col('Efectos', 'Efecto'), 'Ascending'), z=10)
+vis(p, 'control', 'card', 960, 88, 296, 120, roles={"Values": [F_meas('Control puente (M USD)')]}, title='Control: total menos efectos (tiene que dar 0)', z=4)
+textbox(p, 'insight', 960, 224, 296, 480, [[('Cómo leerlo', H)], [('La primera barra es el año anterior. La segunda suma las toneladas extra al precio de ese año. La tercera suma el cambio de precio sobre las toneladas del año. La última barra es el total del año elegido.', TXTS)], [('', TXTS)], [('En 2025, de los USD 653 millones extra contra 2024, 210 vinieron de más toneladas y 444 del precio.', TXTS)]])
 
 for pid, disp in pages:
     page = {"$schema": f"{S}/definition/page/1.0.0/schema.json", "name": hx(pid), "displayName": disp, "displayOption": "FitToPage", "height": 720, "width": 1280}

@@ -1,5 +1,5 @@
 table Medidas
-	lineageTag: 7f3d099d-998b-4baf-b318-24fb29fa8746
+	lineageTag: 6337c86b-813d-473d-b08a-b074980ac957
 
 	/// Año elegido en el segmentador. Si no hay uno solo elegido, el último año con datos (2025).
 	measure 'Año de referencia' =
@@ -8,40 +8,40 @@ table Medidas
 			    IF ( HASONEVALUE ( Calendario[Año] ), VALUES ( Calendario[Año] ), Ult )
 		formatString: 0
 		displayFolder: Año de referencia
-		lineageTag: c4ec62ba-98f0-43a8-9d17-ce5ed3565e23
+		lineageTag: 16ed3c8e-8785-4a9a-84fa-0f9045fb36cd
 
 	/// Carne bovina, millones de USD FOB (serie mensual INAC).
 	measure 'Exportaciones bovinas (M USD)' = DIVIDE ( CALCULATE ( SUM ( ExpMensual[MilesUSD] ), ExpMensual[Especie] = "Bovina" ), 1000 )
 		formatString: #,0
 		displayFolder: Base
-		lineageTag: 1d4555d3-84ca-4003-acf7-fe7ad746013d
+		lineageTag: 62d069bc-7431-45b7-aaaf-13030793ee1b
 
 	measure 'Exportaciones ovinas (M USD)' = DIVIDE ( CALCULATE ( SUM ( ExpMensual[MilesUSD] ), ExpMensual[Especie] = "Ovina" ), 1000 )
 		formatString: #,0.0
 		displayFolder: Base
-		lineageTag: 424ba1b5-f6bc-486e-9d04-5c8b9059cb5a
+		lineageTag: eea7b113-c7f8-4839-ac39-e96ecf9d768a
 
 	measure 'Toneladas bovinas (peso canal)' = CALCULATE ( SUM ( ExpMensual[TonPesoCanal] ), ExpMensual[Especie] = "Bovina" )
 		formatString: #,0
 		displayFolder: Base
-		lineageTag: 55ea67aa-6b2d-4571-a9d0-a221052280f7
+		lineageTag: 3e019722-d5b1-43f0-bdac-10ebef583565
 
 	measure 'Toneladas bovinas (peso embarque)' = CALCULATE ( SUM ( ExpMensual[TonPesoEmbarque] ), ExpMensual[Especie] = "Bovina" )
 		formatString: #,0
 		displayFolder: Base
-		lineageTag: b5e7730b-e968-4e27-a5eb-acbc27d18c6e
+		lineageTag: d6839d11-c7e1-47a8-adc2-582c87dfbab2
 
 	/// Precio promedio: valor FOB / toneladas peso canal.
 	measure 'Precio bovino (USD/t peso canal)' = DIVIDE ( [Exportaciones bovinas (M USD)] * 1000000, [Toneladas bovinas (peso canal)] )
 		formatString: #,0
 		displayFolder: Base
-		lineageTag: bc5cce25-070d-48e9-9db6-627695a3b144
+		lineageTag: e32d61c6-68b8-440d-8653-6c5b4668fedb
 
 	/// Total del sector: carne bovina, ovina, menudencias, subproductos y otros (serie anual INAC).
 	measure 'Exportaciones sector cárnico (M USD)' = SUM ( SectorAnual[MillonesUSD] )
 		formatString: #,0
 		displayFolder: Base
-		lineageTag: d09f36bf-53b3-4a54-995c-7fa8396856ca
+		lineageTag: b005fb37-128e-4b19-8606-b0f8a4dbf424
 
 	measure 'Sector cárnico año (M USD)' =
 			VAR A = [Año de referencia]
@@ -49,7 +49,7 @@ table Medidas
 			    CALCULATE ( [Exportaciones sector cárnico (M USD)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A )
 		formatString: #,0
 		displayFolder: KPI año
-		lineageTag: b0219793-54b4-47e3-a1be-2ab928f5eaab
+		lineageTag: f96cd76e-efe0-4cd6-a83f-aacb1019ca24
 
 	measure 'Var sector cárnico año %' =
 			VAR A = [Año de referencia]
@@ -59,7 +59,7 @@ table Medidas
 			    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Ant ), DIVIDE ( Act, Ant ) - 1 )
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: KPI año
-		lineageTag: 18e7f2c7-4057-405e-8d32-506d54ae6fa6
+		lineageTag: 6a0b2084-a104-403c-86ad-00025211318d
 
 	measure 'Bovina año (M USD)' =
 			VAR A = [Año de referencia]
@@ -67,7 +67,7 @@ table Medidas
 			    CALCULATE ( [Exportaciones bovinas (M USD)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A )
 		formatString: #,0
 		displayFolder: KPI año
-		lineageTag: 10bc0c18-7ee8-4ded-b7d3-348becec73ee
+		lineageTag: 97e31049-cecb-4e5d-9456-6e8128d51f57
 
 	measure 'Var bovina año %' =
 			VAR A = [Año de referencia]
@@ -77,7 +77,7 @@ table Medidas
 			    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Ant ), DIVIDE ( Act, Ant ) - 1 )
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: KPI año
-		lineageTag: 55641682-b0c1-44aa-93ba-79d425f178c9
+		lineageTag: 6a0cabc9-f0f0-43c6-9b78-14745b6a9906
 
 	measure 'Toneladas bovinas año' =
 			VAR A = [Año de referencia]
@@ -85,7 +85,7 @@ table Medidas
 			    CALCULATE ( [Toneladas bovinas (peso canal)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A )
 		formatString: #,0
 		displayFolder: KPI año
-		lineageTag: c6fbb9db-f234-42ab-b416-97132d5cc8a5
+		lineageTag: b5206d1a-b2d5-437a-8159-ff7e2c5bec5d
 
 	measure 'Var toneladas bovinas año %' =
 			VAR A = [Año de referencia]
@@ -95,7 +95,7 @@ table Medidas
 			    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Ant ), DIVIDE ( Act, Ant ) - 1 )
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: KPI año
-		lineageTag: f6bd535c-68c3-4f56-8818-97debb15dd52
+		lineageTag: a3f81413-a5eb-4098-a520-1560f385d3bf
 
 	measure 'Precio bovino año (USD/t)' =
 			VAR A = [Año de referencia]
@@ -103,7 +103,7 @@ table Medidas
 			    CALCULATE ( [Precio bovino (USD/t peso canal)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A )
 		formatString: #,0
 		displayFolder: KPI año
-		lineageTag: 69bedbe8-de64-4913-8970-3f5150e6122c
+		lineageTag: 76bea9c8-8b85-4e2a-9259-62402dfc567e
 
 	measure 'Var precio bovino año %' =
 			VAR A = [Año de referencia]
@@ -113,31 +113,31 @@ table Medidas
 			    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Ant ), DIVIDE ( Act, Ant ) - 1 )
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: KPI año
-		lineageTag: fc3e4325-c9c6-4c32-9e09-3fa90408e605
+		lineageTag: fc2c9446-9f78-4e6f-898f-d0487ff61fdb
 
 	/// Carne bovina por destino, millones de USD FOB.
 	measure 'Exportaciones destino (M USD)' = DIVIDE ( SUM ( ExpDestino[MilesUSD] ), 1000 )
 		formatString: #,0.0
 		displayFolder: Destinos
-		lineageTag: 52380bde-286d-4595-8665-b7959e50c4fc
+		lineageTag: 20a6af1d-d632-492d-a2d2-0c9413fffa76
 
 	/// Toneladas peso canal.
 	measure 'Toneladas destino' = SUM ( ExpDestino[Toneladas] )
 		formatString: #,0
 		displayFolder: Destinos
-		lineageTag: dda4bf1f-4384-45e4-8229-ce74bfa6944b
+		lineageTag: 109245f0-d252-4e9c-8999-5bec2c3363b1
 
 	/// USD por tonelada peso canal.
 	measure 'Precio destino (USD/t)' = DIVIDE ( SUM ( ExpDestino[MilesUSD] ) * 1000, SUM ( ExpDestino[Toneladas] ) )
 		formatString: #,0
 		displayFolder: Destinos
-		lineageTag: a8185dd1-fc23-44c5-8dae-8cf0c685ea83
+		lineageTag: 024585b0-8ff8-4aab-8391-188a25b95300
 
 	/// Parte del valor bovino exportado que va al destino en contexto.
 	measure 'Participación destino %' = DIVIDE ( [Exportaciones destino (M USD)], CALCULATE ( [Exportaciones destino (M USD)], REMOVEFILTERS ( Destinos ) ) )
 		formatString: 0.0%
 		displayFolder: Destinos
-		lineageTag: 928b9788-d8ed-4d4c-88e4-2fd1578962f0
+		lineageTag: 48acaae5-d5f3-4d0a-9c12-28faad4a32f1
 
 	measure 'Destino año (M USD)' =
 			VAR A = [Año de referencia]
@@ -145,7 +145,7 @@ table Medidas
 			    CALCULATE ( [Exportaciones destino (M USD)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A )
 		formatString: #,0.0
 		displayFolder: Destinos
-		lineageTag: ac4da907-cc82-42f4-a0da-d83adbd09972
+		lineageTag: c193f029-af2f-41ff-bfab-d62973d0d08c
 
 	measure 'Toneladas destino año' =
 			VAR A = [Año de referencia]
@@ -153,7 +153,7 @@ table Medidas
 			    CALCULATE ( [Toneladas destino], REMOVEFILTERS ( Calendario ), Calendario[Año] = A )
 		formatString: #,0
 		displayFolder: Destinos
-		lineageTag: bf570990-2d4b-44e7-9656-17627bf8269a
+		lineageTag: 27babb03-b8d0-4572-ab0b-e96f6981911d
 
 	measure 'Precio destino año (USD/t)' =
 			VAR A = [Año de referencia]
@@ -161,7 +161,7 @@ table Medidas
 			    CALCULATE ( [Precio destino (USD/t)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A )
 		formatString: #,0
 		displayFolder: Destinos
-		lineageTag: 154b2882-1792-4ace-83a2-7501fdd7094f
+		lineageTag: 0be95897-1be7-4d4a-85dc-06453552f32a
 
 	measure 'Participación destino año %' =
 			VAR A = [Año de referencia]
@@ -169,7 +169,7 @@ table Medidas
 			    CALCULATE ( [Participación destino %], REMOVEFILTERS ( Calendario ), Calendario[Año] = A )
 		formatString: 0.0%
 		displayFolder: Destinos
-		lineageTag: dc07fc53-3f35-4c24-bfe8-248688c29b58
+		lineageTag: 99b3e7a2-9c65-4ab2-9610-662e596f0949
 
 	measure 'Var destino año %' =
 			VAR A = [Año de referencia]
@@ -179,7 +179,7 @@ table Medidas
 			    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Ant ), DIVIDE ( Act, Ant ) - 1 )
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: Destinos
-		lineageTag: edc75b04-05a8-44da-8902-32a4e1506418
+		lineageTag: bab3f797-d7f9-44f2-b361-459ea70534b8
 
 	/// Puntos porcentuales que ganó o perdió el destino contra el año anterior.
 	measure 'Cambio participación (pp)' =
@@ -190,53 +190,100 @@ table Medidas
 			    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Ant ), ( Act - Ant ) * 100 )
 		formatString: +0.0;-0.0;0.0
 		displayFolder: Destinos
-		lineageTag: be302792-a5dd-495c-a3c4-25f17d94d0c1
+		lineageTag: a479a11e-1ec8-460a-9075-9932a4f052d2
 
 	measure 'Participación China %' = CALCULATE ( [Participación destino %], Destinos[Destino] = "China" )
 		formatString: 0.0%
 		displayFolder: Destinos
-		lineageTag: e78ef452-667f-49a8-a795-50860339cde5
+		lineageTag: 64a79178-2de1-445e-8ca3-d31242028b2e
 
 	measure 'Participación Estados Unidos %' = CALCULATE ( [Participación destino %], Destinos[Destino] = "Estados Unidos" )
 		formatString: 0.0%
 		displayFolder: Destinos
-		lineageTag: e1e278d6-12c7-4050-bde5-2789ddfc35fa
+		lineageTag: aa309736-7164-467a-b6f6-818beb278d0e
 
 	measure 'Participación Unión Europea %' = CALCULATE ( [Participación destino %], Destinos[GrupoDestino] = "Unión Europea" )
 		formatString: 0.0%
 		displayFolder: Destinos
-		lineageTag: 1a990ceb-3ce0-40b3-8c28-dab51617dc63
+		lineageTag: 1148dccd-645d-4fa7-abb3-9f42a0422824
 
 	measure 'Precio China (USD/t)' = CALCULATE ( [Precio destino (USD/t)], Destinos[Destino] = "China" )
 		formatString: #,0
 		displayFolder: Destinos
-		lineageTag: a2a74f94-6b6d-4c33-8592-e4e20771b149
+		lineageTag: 608bf078-815b-4cf9-a27c-8c9576e25d5d
 
 	measure 'Precio Estados Unidos (USD/t)' = CALCULATE ( [Precio destino (USD/t)], Destinos[Destino] = "Estados Unidos" )
 		formatString: #,0
 		displayFolder: Destinos
-		lineageTag: 2c128e35-312e-4e55-95d6-aa37e5512bd2
+		lineageTag: 62511f3f-6378-425a-9be6-a6f3e5a06a2c
 
 	measure 'Productos (M USD)' = DIVIDE ( SUM ( Productos2025[USD] ), 1000000 )
 		formatString: #,0.0
 		displayFolder: Productos 2025
-		lineageTag: 34ef08c4-0747-41cb-9a67-2352f367a2dd
+		lineageTag: 030b8129-0ae3-48d0-a71a-56b7772e8a26
 
 	measure 'Productos toneladas (peso embarque)' = SUM ( Productos2025[TonPesoEmbarque] )
 		formatString: #,0
 		displayFolder: Productos 2025
-		lineageTag: c2eee1b4-4fb2-4ed2-97a1-9f5b749c725f
+		lineageTag: a4a5eb12-bbce-4501-aee6-28165414b1f5
 
 	measure 'Precio producto (USD/t peso embarque)' = DIVIDE ( SUM ( Productos2025[USD] ), SUM ( Productos2025[TonPesoEmbarque] ) )
 		formatString: #,0
 		displayFolder: Productos 2025
-		lineageTag: 38a8c998-c9d9-4719-a8f6-14113a28ec54
+		lineageTag: 39d122ee-3075-44cc-b6a2-8698f3788ab1
 
 	/// Parte del total exportado por el sector cárnico en 2025.
 	measure 'Participación producto %' = DIVIDE ( SUM ( Productos2025[USD] ), CALCULATE ( SUM ( Productos2025[USD] ), REMOVEFILTERS ( Productos2025 ) ) )
 		formatString: 0.0%
 		displayFolder: Productos 2025
-		lineageTag: 6706ac07-2862-4e09-aa4f-495e608329d0
+		lineageTag: 184527ab-b7bc-4bad-b6c4-b2ddc92a22d9
+
+	/// Toneladas extra valuadas al precio del año anterior.
+	measure 'Efecto volumen (M USD)' =
+			VAR A = [Año de referencia]
+			RETURN
+			    ( CALCULATE ( [Toneladas bovinas (peso canal)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A ) - CALCULATE ( [Toneladas bovinas (peso canal)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A - 1 ) ) * CALCULATE ( [Precio bovino (USD/t peso canal)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A - 1 ) / 1000000
+		formatString: +#,0;-#,0;0
+		displayFolder: Puente
+		lineageTag: 56dcb85a-8cd9-4a4c-82fb-689f92e1d7a3
+
+	/// Cambio de precio aplicado a las toneladas del año.
+	measure 'Efecto precio (M USD)' =
+			VAR A = [Año de referencia]
+			RETURN
+			    ( CALCULATE ( [Precio bovino (USD/t peso canal)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A ) - CALCULATE ( [Precio bovino (USD/t peso canal)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A - 1 ) ) * CALCULATE ( [Toneladas bovinas (peso canal)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A ) / 1000000
+		formatString: +#,0;-#,0;0
+		displayFolder: Puente
+		lineageTag: 6251a005-b57e-4d1e-975e-1c8420544ba9
+
+	/// Qué parte del aumento explica el precio.
+	measure 'Parte del precio %' = DIVIDE ( [Efecto precio (M USD)], [Efecto volumen (M USD)] + [Efecto precio (M USD)] )
+		formatString: 0%
+		displayFolder: Puente
+		lineageTag: 0b6f1bf4-8935-441c-b397-1f35de34e41b
+
+	/// Tiene que dar 0: los dos efectos suman la variación total.
+	measure 'Control puente (M USD)' =
+			VAR A = [Año de referencia]
+			RETURN
+			    CALCULATE ( [Exportaciones bovinas (M USD)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A ) - CALCULATE ( [Exportaciones bovinas (M USD)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A - 1 ) - [Efecto volumen (M USD)] - [Efecto precio (M USD)]
+		formatString: 0.0
+		displayFolder: Puente
+		lineageTag: 6e56d16d-71cd-4d01-8a37-f4f272082d5b
+
+	/// Valores de la cascada: arranca en el año anterior y suma los dos efectos.
+	measure 'Puente (M USD)' =
+			VAR A = [Año de referencia]
+			RETURN
+			    SWITCH (
+			        SELECTEDVALUE ( Efectos[Efecto] ),
+			        "Año anterior", CALCULATE ( [Exportaciones bovinas (M USD)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A - 1 ),
+			        "Más toneladas", [Efecto volumen (M USD)],
+			        "Mejor precio", [Efecto precio (M USD)]
+			    )
+		formatString: #,0
+		displayFolder: Puente
+		lineageTag: e736a14c-68c7-43f2-ad97-66059f0b54c9
 
 	/// Azul para Estados Unidos, naranja para China, gris para el resto.
 	measure 'Color barra destino' =
@@ -247,7 +294,7 @@ table Medidas
 			    "#B3B0AD"
 			)
 		displayFolder: Formato
-		lineageTag: a4e43d03-444e-49d8-bae9-28a4baecb402
+		lineageTag: 263f406e-8b0f-416e-8a33-42d3ef1c5e08
 
 	measure 'Último dato (texto)' =
 			VAR F = CALCULATE ( MAX ( ExpMensual[Fecha] ), REMOVEFILTERS ( Calendario ) )
@@ -255,7 +302,7 @@ table Medidas
 			RETURN
 			    "Exportaciones de carne, INAC · último dato: " & NombreMes & " " & YEAR ( F )
 		displayFolder: Textos
-		lineageTag: 9512e420-ea6b-408d-85ac-c8d1e8fa7614
+		lineageTag: e3155d9d-1d4a-47f6-bc1a-d9f16e748a13
 
 	measure 'Titular destinos (texto)' =
 			VAR A = [Año de referencia]
@@ -270,7 +317,7 @@ table Medidas
 			RETURN
 			    IF ( NOT ISBLANK ( Nombre ), "En " & A & ", el primer destino de la carne bovina fue " & Nombre & ", con el " & FORMAT ( Part, "0%" ) & " del valor exportado." )
 		displayFolder: Textos
-		lineageTag: cecf8841-bd52-484d-ae07-776d0cdaeebf
+		lineageTag: bee8df44-87dd-4cc7-8b9b-cba07cb1997d
 
 	measure 'Delta sector (texto)' =
 			VAR V = [Var sector cárnico año %]
@@ -278,11 +325,11 @@ table Medidas
 			RETURN
 			    IF ( NOT ISBLANK ( V ), FORMAT ( V, "+0.0%;-0.0%;0.0%" ) & " contra " & ( A - 1 ) )
 		displayFolder: Tarjetas
-		lineageTag: 5693fc2f-8596-4e37-b60f-0c3b840b65db
+		lineageTag: f7a02871-ec04-4f83-a661-be25058baa45
 
 	measure 'Delta sector (color)' = IF ( [Var sector cárnico año %] < 0, "#C0392B", "#1A8F4A" )
 		displayFolder: Tarjetas
-		lineageTag: 98c658a8-2c9d-49ef-9e75-58a268b36bbe
+		lineageTag: 836f153e-aac0-439c-8aa5-619d69d984d8
 
 	measure 'Delta bovina (texto)' =
 			VAR V = [Var bovina año %]
@@ -290,11 +337,11 @@ table Medidas
 			RETURN
 			    IF ( NOT ISBLANK ( V ), FORMAT ( V, "+0.0%;-0.0%;0.0%" ) & " contra " & ( A - 1 ) )
 		displayFolder: Tarjetas
-		lineageTag: 6099c781-86d6-459c-a452-c410bc2a7ddc
+		lineageTag: 0ca244f4-cca3-4744-95f0-e46e18c716aa
 
 	measure 'Delta bovina (color)' = IF ( [Var bovina año %] < 0, "#C0392B", "#1A8F4A" )
 		displayFolder: Tarjetas
-		lineageTag: da950777-4a42-46e7-9442-43bfc6587f2a
+		lineageTag: a66839e1-c867-468f-ac49-6fb00cfc0aa9
 
 	measure 'Delta precio (texto)' =
 			VAR V = [Var precio bovino año %]
@@ -302,11 +349,11 @@ table Medidas
 			RETURN
 			    IF ( NOT ISBLANK ( V ), FORMAT ( V, "+0.0%;-0.0%;0.0%" ) & " contra " & ( A - 1 ) )
 		displayFolder: Tarjetas
-		lineageTag: f4b8be3b-11c7-49f0-8670-dce2ceb47fdf
+		lineageTag: 5cce653e-9fab-4ca3-8a28-ef0d25adfd0c
 
 	measure 'Delta precio (color)' = IF ( [Var precio bovino año %] < 0, "#C0392B", "#1A8F4A" )
 		displayFolder: Tarjetas
-		lineageTag: b1a11573-2cb9-4735-942f-4c68e0a4c598
+		lineageTag: 189727a5-16e0-4f8d-818d-0dd15953f621
 
 	measure 'Delta toneladas (texto)' =
 			VAR V = [Var toneladas bovinas año %]
@@ -314,16 +361,16 @@ table Medidas
 			RETURN
 			    IF ( NOT ISBLANK ( V ), FORMAT ( V, "+0.0%;-0.0%;0.0%" ) & " contra " & ( A - 1 ) )
 		displayFolder: Tarjetas
-		lineageTag: cb081f59-0da6-4050-9f29-7f0ba269e6b1
+		lineageTag: 3b9ef225-63c2-4a67-9696-a1bbfaa6a472
 
 	measure 'Delta toneladas (color)' = IF ( [Var toneladas bovinas año %] < 0, "#C0392B", "#1A8F4A" )
 		displayFolder: Tarjetas
-		lineageTag: 73c29d6a-1df4-4429-9e3f-732710bd32d9
+		lineageTag: 1c57cc65-542f-48a6-a28f-001e08b235ba
 
 	column 'Columna'
 		dataType: int64
 		isHidden
-		lineageTag: 1c212c0c-27a1-401f-a9c8-b6665772fd6c
+		lineageTag: 22af8e10-a827-4a8e-a5f7-0755f3939a2e
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [x]

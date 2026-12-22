@@ -1,10 +1,10 @@
 table Destinos
-	lineageTag: db813808-68ae-45e5-89c0-6bd646ccec80
+	lineageTag: 89d0817d-54dd-4068-b498-342c0252ad8c
 
 	column 'CodDestino'
 		dataType: string
 		isHidden
-		lineageTag: 0a22dbd1-20c4-47a3-98cc-66c0fcabd81d
+		lineageTag: 393c589f-d8b5-4a1d-908a-dec80d60bc77
 		summarizeBy: none
 		sourceColumn: CodDestino
 
@@ -13,7 +13,7 @@ table Destinos
 	column 'DestinoINAC'
 		dataType: string
 		isHidden
-		lineageTag: af279df4-5d0a-4e42-ac6a-f250fc17527e
+		lineageTag: a5ecd71f-d9a2-42bc-8a37-1c63fd0d823b
 		summarizeBy: none
 		sourceColumn: DestinoINAC
 
@@ -21,7 +21,7 @@ table Destinos
 
 	column 'Destino'
 		dataType: string
-		lineageTag: 66a759dc-4648-46a7-a2b5-718e52b241f0
+		lineageTag: a3efaa48-5d41-438c-8303-ad9d278f922c
 		summarizeBy: none
 		sourceColumn: Destino
 
@@ -29,7 +29,7 @@ table Destinos
 
 	column 'Mercado'
 		dataType: string
-		lineageTag: 3f9e0924-2c20-416b-9fe0-63ec81a92760
+		lineageTag: 68178b1a-28e6-43e8-abf6-87a20106686b
 		summarizeBy: none
 		sourceColumn: Mercado
 
@@ -37,7 +37,7 @@ table Destinos
 
 	column 'GrupoDestino'
 		dataType: string
-		lineageTag: 36b0dc19-2bed-4aa8-bc00-b3cb57cd96eb
+		lineageTag: b8104f42-82cf-42d0-a6f8-2c22acc5c10a
 		summarizeBy: none
 		sourceColumn: GrupoDestino
 		sortByColumn: 'OrdenGrupo'
@@ -47,7 +47,7 @@ table Destinos
 	column 'OrdenGrupo'
 		dataType: int64
 		isHidden
-		lineageTag: ea4f80ef-d0ee-46b0-95a8-8aee4989f5ed
+		lineageTag: cc13197e-b87f-42eb-8f1d-829f259dfae7
 		summarizeBy: none
 		sourceColumn: OrdenGrupo
 

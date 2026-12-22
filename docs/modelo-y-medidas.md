@@ -421,3 +421,64 @@ VAR Part = DIVIDE ( MAXX ( Top1, [@v] ), SUMX ( Tabla, [@v] ) )
 RETURN
     IF ( NOT ISBLANK ( Nombre ), "En " & A & ", el primer destino de la carne bovina fue " & Nombre & ", con el " & FORMAT ( Part, "0%" ) & " del valor exportado." )
 ```
+
+## Medidas de la historia (serie «Kilos y pesos»)
+
+Se sumaron para las páginas con título-conclusión.
+
+La tabla calculada `Efectos` tiene las categorías de la cascada:
+
+```dax
+Efectos = DATATABLE ( "Efecto", STRING, "Orden", INTEGER, { { "Año anterior", 1 }, { "Más toneladas", 2 }, { "Mejor precio", 3 } } )
+```
+
+Ordená `Efecto` por `Orden`. La cascada usa `Efectos[Efecto]` en el eje y `Puente (M USD)` en los valores.
+
+**Efecto volumen (M USD)**
+
+```dax
+Efecto volumen (M USD) =
+VAR A = [Año de referencia]
+RETURN
+    ( CALCULATE ( [Toneladas bovinas (peso canal)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A ) - CALCULATE ( [Toneladas bovinas (peso canal)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A - 1 ) ) * CALCULATE ( [Precio bovino (USD/t peso canal)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A - 1 ) / 1000000
+```
+
+**Efecto precio (M USD)**
+
+```dax
+Efecto precio (M USD) =
+VAR A = [Año de referencia]
+RETURN
+    ( CALCULATE ( [Precio bovino (USD/t peso canal)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A ) - CALCULATE ( [Precio bovino (USD/t peso canal)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A - 1 ) ) * CALCULATE ( [Toneladas bovinas (peso canal)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A ) / 1000000
+```
+
+**Parte del precio %**
+
+```dax
+Parte del precio % =
+DIVIDE ( [Efecto precio (M USD)], [Efecto volumen (M USD)] + [Efecto precio (M USD)] )
+```
+
+**Control puente (M USD)**
+
+```dax
+Control puente (M USD) =
+VAR A = [Año de referencia]
+RETURN
+    CALCULATE ( [Exportaciones bovinas (M USD)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A ) - CALCULATE ( [Exportaciones bovinas (M USD)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A - 1 ) - [Efecto volumen (M USD)] - [Efecto precio (M USD)]
+```
+
+**Puente (M USD)**
+
+```dax
+Puente (M USD) =
+VAR A = [Año de referencia]
+RETURN
+    SWITCH (
+        SELECTEDVALUE ( Efectos[Efecto] ),
+        "Año anterior", CALCULATE ( [Exportaciones bovinas (M USD)], REMOVEFILTERS ( Calendario ), Calendario[Año] = A - 1 ),
+        "Más toneladas", [Efecto volumen (M USD)],
+        "Mejor precio", [Efecto precio (M USD)]
+    )
+```
+

@@ -1,10 +1,10 @@
 table Productos2025
-	lineageTag: 4b8a90d6-a2ea-48d0-b335-12b46aa58b46
+	lineageTag: dd61aa77-3f1e-4675-9450-7d1c644f6b1f
 
 	column 'Anio'
 		dataType: int64
 		formatString: 0
-		lineageTag: 9ebf232d-9afe-45d6-8630-032de0567e7e
+		lineageTag: c0098613-81d0-414d-adb1-cb51cfdfed6d
 		summarizeBy: none
 		sourceColumn: Anio
 
@@ -13,7 +13,7 @@ table Productos2025
 	column 'ClaveProducto'
 		dataType: string
 		isHidden
-		lineageTag: 56c97f22-459f-45c7-b242-a1983b5794f9
+		lineageTag: c021ec35-a4fa-416d-8530-a6a7ad6492ed
 		summarizeBy: none
 		sourceColumn: ClaveProducto
 
@@ -21,7 +21,7 @@ table Productos2025
 
 	column 'Especie'
 		dataType: string
-		lineageTag: 15c32a71-6dcc-47d7-a943-0c5a29ddcb9b
+		lineageTag: 7e1f2f87-41f4-4c50-87a3-26965c1d7c0b
 		summarizeBy: none
 		sourceColumn: Especie
 
@@ -29,7 +29,7 @@ table Productos2025
 
 	column 'Tipo'
 		dataType: string
-		lineageTag: 1b8f17cb-5f80-4bd6-a4a7-01abce23020a
+		lineageTag: 70de8a77-25fc-41a7-91c3-d1c36ee1f976
 		summarizeBy: none
 		sourceColumn: Tipo
 
@@ -37,7 +37,7 @@ table Productos2025
 
 	column 'Presentacion'
 		dataType: string
-		lineageTag: dbaf0053-401e-48d2-9c03-66665dc079af
+		lineageTag: 43c67de7-1710-4616-bb86-b1bd524b8cae
 		summarizeBy: none
 		sourceColumn: Presentacion
 
@@ -46,7 +46,7 @@ table Productos2025
 	column 'TonPesoEmbarque'
 		dataType: double
 		formatString: #,0
-		lineageTag: 7f9c635a-ce47-45b6-8a42-4ca8d421998a
+		lineageTag: fa6f10c9-b303-4af5-bbdc-d8ea71b70678
 		summarizeBy: none
 		sourceColumn: TonPesoEmbarque
 
@@ -55,7 +55,7 @@ table Productos2025
 	column 'TonPesoCanal'
 		dataType: double
 		formatString: #,0
-		lineageTag: 35e217ce-13d2-4a65-9e1e-d98213669a5a
+		lineageTag: cd687025-3653-4c43-965e-3013ba66e69b
 		summarizeBy: none
 		sourceColumn: TonPesoCanal
 
@@ -64,7 +64,7 @@ table Productos2025
 	column 'USD'
 		dataType: double
 		formatString: #,0
-		lineageTag: eeabd190-4868-45a0-8fe6-2129fcd92aa9
+		lineageTag: 3f73a8b9-0d49-4d67-bfb9-7448bdea0f11
 		summarizeBy: none
 		sourceColumn: USD
 

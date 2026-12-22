@@ -1,9 +1,9 @@
 table ProductosSector
-	lineageTag: 04351f3b-86da-4668-a894-59e59da0be89
+	lineageTag: c73c98a2-d930-4360-a302-4d5607697ce4
 
 	column 'Producto'
 		dataType: string
-		lineageTag: 9c0f0872-4f09-4f1c-9740-31f924ce3bd3
+		lineageTag: dc355255-db15-4cae-8bba-850091ad2924
 		summarizeBy: none
 		sourceColumn: Producto
 		sortByColumn: 'Orden'
@@ -13,7 +13,7 @@ table ProductosSector
 	column 'Orden'
 		dataType: int64
 		isHidden
-		lineageTag: 7378f392-af3d-4a49-88a0-82b8c9192594
+		lineageTag: a51d04a8-fd9e-45f7-976f-bf57352bb4c4
 		summarizeBy: none
 		sourceColumn: Orden
 

@@ -20,9 +20,12 @@ El cambio de fondo está en los destinos. Estados Unidos volvió a ser el primer
 
 ## Páginas
 
-1. **Resumen:** exportaciones del sector, toneladas, precio promedio y su variación contra el año anterior.
-2. **Destinos:** participación de cada mercado, precio por destino y cómo cambió el reparto entre años.
-3. **Productos:** detalle 2025 por especie, tipo y presentación (enfriada, congelada, menudencias).
+Cada página tiene como título su conclusión, para que el tablero se lea como una historia.
+
+1. **Récord en dólares, no en toneladas:** exportaciones, toneladas y precio, con la variación contra el año anterior.
+2. **El precio puso 2 de cada 3 dólares nuevos:** cascada del año anterior al elegido, con el efecto de las toneladas y el del precio, y un control que tiene que dar 0.
+3. **Mismas toneladas, distinto precio:** participación y precio por destino.
+4. **La enfriada vale más del doble:** detalle 2025 por especie, tipo y presentación.
 
 ## Diseño
 
@@ -32,6 +35,19 @@ Los tableros comparten una misma identidad visual: franja superior verde con mi 
 - `scripts/aplicar_marca.py`: aplica el tema, genera el fondo de cada página (con el logo de `tema/logo-jb-dorado.png`) y ajusta títulos y subtítulos.
 - Debajo de cada tarjeta del Resumen va la variación contra el año anterior, en verde si sube y en rojo ladrillo si baja (medidas `Delta … (texto)` y `Delta … (color)`). Responde al segmentador de año.
 - Para que Power BI Desktop muestre Roboto, la fuente tiene que estar instalada en Windows (es gratuita en Google Fonts). Sin ella, Power BI usa su fuente por defecto.
+
+## Parte de la serie «Kilos y pesos» (capítulo 1)
+
+Seis tableros con datos públicos que desarman totales que parecen simples: ¿se vendió más, o se vendió más caro?
+
+| Capítulo | Tablero | Pregunta |
+|---|---|---|
+| 1 | [Exportaciones de carne](https://github.com/jpberitan-data/exportaciones-carne-uruguay) | ¿El récord de 2025 fue de toneladas o de precio? |
+| 2 | [Inflación de alimentos](https://github.com/jpberitan-data/inflacion-alimentos-uruguay) | ¿Qué empuja la inflación, y por qué la carne? |
+| 3 | [Del puerto al súper](https://github.com/jpberitan-data/del-puerto-al-super) | Si afuera pagan más por la carne, ¿acá la pagamos más cara? |
+| 4 | [Ventas de un comercio online](https://github.com/jpberitan-data/ventas-retail-online) | ¿Creció por más pedidos o por más ticket? |
+| 5 | [Concentración de compradores](https://github.com/jpberitan-data/concentracion-de-compradores) | ¿Cuánto se depende de los clientes más grandes? |
+| 6 | [Plantilla de precio, volumen y mezcla](https://github.com/jpberitan-data/plantilla-precio-volumen-mezcla) | ¿Cómo desarmar cualquier total en tres efectos? |
 
 ## Fuente
 

@@ -1,11 +1,11 @@
 table ExpMensual
-	lineageTag: 8369aac2-4e3d-4b1b-9118-7c9fed500504
+	lineageTag: 4b70e7a5-87be-4686-8bc3-54008f51a1de
 
 	column 'Fecha'
 		dataType: dateTime
 		isHidden
 		formatString: Short Date
-		lineageTag: 5bcae06d-c888-49f7-b1e7-8b0c058eb7e8
+		lineageTag: bbbbb014-e6e8-4dec-9bbb-359ed0f383fb
 		summarizeBy: none
 		sourceColumn: Fecha
 
@@ -13,7 +13,7 @@ table ExpMensual
 
 	column 'Especie'
 		dataType: string
-		lineageTag: 955c9cd0-e0e0-43a3-824a-47a143d00812
+		lineageTag: 02aa1637-64e6-4ce2-bcab-120789ecfd34
 		summarizeBy: none
 		sourceColumn: Especie
 
@@ -22,7 +22,7 @@ table ExpMensual
 	column 'TonPesoEmbarque'
 		dataType: double
 		formatString: #,0
-		lineageTag: 59a95d22-4d94-41e5-be0e-60cec58a01bd
+		lineageTag: f1557929-50c8-4b87-a5e4-500c14c9cb42
 		summarizeBy: none
 		sourceColumn: TonPesoEmbarque
 
@@ -31,7 +31,7 @@ table ExpMensual
 	column 'TonPesoCanal'
 		dataType: double
 		formatString: #,0
-		lineageTag: 74a6a458-3d24-4379-b114-3b08fc289313
+		lineageTag: 45667e0d-3599-4d6b-a0d5-2da87b65aa96
 		summarizeBy: none
 		sourceColumn: TonPesoCanal
 
@@ -40,7 +40,7 @@ table ExpMensual
 	column 'MilesUSD'
 		dataType: double
 		formatString: #,0
-		lineageTag: 0e56f4df-332a-4ea7-b21b-505f69cf347d
+		lineageTag: cfa10ced-d82e-4d8f-85fd-7c3570daf7b9
 		summarizeBy: none
 		sourceColumn: MilesUSD
 

@@ -1,20 +1,20 @@
-relationship f322418f-482b-4c05-8022-88eb118d083e
+relationship 2e295181-9878-4196-8eb5-6e4e72671b5f
 	fromColumn: ExpDestino.Fecha
 	toColumn: Calendario.Date
 
-relationship 5baec09a-29b8-410c-bd2c-417c40ec365a
+relationship 0cae8844-419b-4190-86a3-000577746b31
 	fromColumn: ExpMensual.Fecha
 	toColumn: Calendario.Date
 
-relationship 8d3f866b-c5de-460d-9453-ff05be759c74
+relationship 6c2b17c4-3e37-4483-8655-be78221c5db0
 	fromColumn: SectorAnual.Fecha
 	toColumn: Calendario.Date
 
-relationship a37c6c79-db27-4464-a563-42824d13e2ec
+relationship e9352a57-1444-416b-8c7c-62d4d8e1633e
 	fromColumn: ExpDestino.CodDestino
 	toColumn: Destinos.CodDestino
 
-relationship f0047acc-b696-480f-b0a6-6972c73edd76
+relationship ff963e4b-4971-49be-9073-6568d39034a7
 	fromColumn: SectorAnual.Producto
 	toColumn: ProductosSector.Producto
 

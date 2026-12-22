@@ -1,0 +1,27 @@
+table Efectos
+	lineageTag: ed3ec3a9-95bf-40c5-a133-00afe334e54b
+
+	column 'Efecto'
+		dataType: string
+		lineageTag: 5e499310-3a4e-4d81-ad98-51ee01832dd6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Efecto]
+		sortByColumn: 'Orden'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orden'
+		dataType: int64
+		isHidden
+		lineageTag: 781ccfd4-c597-4f32-a660-1526267eeb0b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Orden]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Efectos = calculated
+		mode: import
+		source = DATATABLE ( "Efecto", STRING, "Orden", INTEGER, { { "Año anterior", 1 }, { "Más toneladas", 2 }, { "Mejor precio", 3 } } )
+

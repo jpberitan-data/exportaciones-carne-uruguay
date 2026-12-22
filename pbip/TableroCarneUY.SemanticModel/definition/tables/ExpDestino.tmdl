@@ -1,11 +1,11 @@
 table ExpDestino
-	lineageTag: b92924c0-1010-476c-b127-fa3d04ec6d0f
+	lineageTag: 694dcd3b-42e1-4a5c-91a2-c59931cfaa08
 
 	column 'Fecha'
 		dataType: dateTime
 		isHidden
 		formatString: Short Date
-		lineageTag: ab7a79d9-144b-4d99-8da7-ffa57fbb22fa
+		lineageTag: 78efc70c-b005-467f-ab85-159d4ad9a7d3
 		summarizeBy: none
 		sourceColumn: Fecha
 
@@ -14,7 +14,7 @@ table ExpDestino
 	column 'CodDestino'
 		dataType: string
 		isHidden
-		lineageTag: bd534387-d679-42e9-aaae-0369824bbd5a
+		lineageTag: f9e9096d-8354-44ea-863f-c5a264f2ac2e
 		summarizeBy: none
 		sourceColumn: CodDestino
 
@@ -23,7 +23,7 @@ table ExpDestino
 	column 'Toneladas'
 		dataType: double
 		formatString: #,0
-		lineageTag: ee6bb10b-9fcb-4a25-9ac9-fd01203d9cc1
+		lineageTag: c178097c-d0d1-471b-b082-eec9e4a255f4
 		summarizeBy: none
 		sourceColumn: Toneladas
 
@@ -32,7 +32,7 @@ table ExpDestino
 	column 'MilesUSD'
 		dataType: double
 		formatString: #,0
-		lineageTag: 73953b46-fcd2-43a3-9e86-8c5440aadd49
+		lineageTag: be96421d-12d0-4469-a62b-63a7aab8ded8
 		summarizeBy: none
 		sourceColumn: MilesUSD
 
