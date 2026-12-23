@@ -298,7 +298,7 @@ INS1 = ('2025 rompió el récord en dólares, pero no en toneladas: la carne bov
         'menos que las 572 mil de 2021. El récord lo hizo el precio: USD 5.036 por tonelada peso canal, el más alto de la serie en dólares corrientes.')
 INS2 = ('China y Estados Unidos compraron casi las mismas toneladas en 2025 (192 mil contra 189 mil), pero no pagaron lo mismo: '
         'China USD 3.771 por tonelada y Estados Unidos USD 5.001, un 33% más. Estados Unidos volvió a ser el primer comprador en 2024, '
-        'algo que no pasaba desde 2012, y en 2025 se llevó el 34% del valor contra 26% de China.')
+        'algo que no pasaba desde 2007, y en 2025 se llevó el 34% del valor contra 26% de China.')
 INS3 = ('La carne bovina es el 83% de lo que exporta el sector. La enfriada es solo el 12,5% de las toneladas bovinas, '
         'pero aporta el 24% del valor: se vende a USD 13.124 por tonelada, más del doble que la congelada (USD 5.926).')
 
