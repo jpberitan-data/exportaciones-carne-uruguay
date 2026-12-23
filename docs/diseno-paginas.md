@@ -10,7 +10,7 @@ Estilo Power BI estándar, igual que el tablero de inflación:
 
 ## Mensaje principal
 
-2025 fue el mejor año de la serie para la carne uruguaya: el sector cárnico exportó casi USD 3.300 millones y la carne bovina USD 2.749 millones, a USD 5.036 por tonelada peso canal, el precio más alto en dólares corrientes. Detrás hay un cambio de destino: Estados Unidos volvió a ser el primer comprador en 2024, algo que no pasaba desde 2012, y en 2025 se llevó el 34% del valor contra el 26% de China. China compra casi las mismas toneladas, pero paga bastante menos por tonelada.
+2025 fue el mejor año de la serie para la carne uruguaya: el sector cárnico exportó casi USD 3.300 millones y la carne bovina USD 2.749 millones, a USD 5.036 por tonelada peso canal, el precio más alto en dólares corrientes. Detrás hay un cambio de destino: Estados Unidos volvió a ser el primer comprador en 2024, algo que no pasaba desde 2007, y en 2025 se llevó el 34% del valor contra el 26% de China. China compra casi las mismas toneladas, pero paga bastante menos por tonelada.
 
 ## Página 1: Resumen
 

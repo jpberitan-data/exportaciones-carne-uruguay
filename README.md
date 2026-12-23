@@ -10,7 +10,7 @@ Tablero de 3 páginas sobre cuánto exporta Uruguay en carne, cuánto vale, a qu
 
 2025 fue el mejor año de la serie. El sector cárnico exportó casi USD 3.300 millones (el máximo anterior era 3.211 en 2022) y la carne bovina USD 2.749 millones, a USD 5.036 por tonelada peso canal, el precio más alto de la serie en dólares corrientes.
 
-El cambio de fondo está en los destinos. Estados Unidos volvió a ser el primer comprador de carne bovina en 2024, algo que no pasaba desde 2012, y en 2025 se llevó el 34% del valor contra el 26% de China. China compró casi las mismas toneladas (192 mil contra 189 mil), pero pagó USD 3.771 por tonelada y Estados Unidos USD 5.001.
+El cambio de fondo está en los destinos. Estados Unidos volvió a ser el primer comprador de carne bovina en 2024, algo que no pasaba desde 2007, y en 2025 se llevó el 34% del valor contra el 26% de China. China compró casi las mismas toneladas (192 mil contra 189 mil), pero pagó USD 3.771 por tonelada y Estados Unidos USD 5.001.
 
 ## Vista previa
 
